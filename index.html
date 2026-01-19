@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Bentar Ya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .fade { animation: fadeIn 1s ease forwards; }
+    .slide { animation: slideUp .8s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0 }
+      to { opacity: 1 }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-rose-100 to-purple-200 flex items-center justify-center px-4">
+
+<div id="card"
+  class="w-full max-w-sm bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 text-center opacity-0">
+
+  <!-- CAT IMAGE -->
+  <div id="catImage" class="mb-6 slide">
+    <img 
+      src="kucing.png"
+      class="mx-auto rounded-2xl shadow-lg w-44"
+      alt="kucing lucu">
+  </div>
+
+  <!-- TEXT -->
+  <h1 id="text" class="text-lg font-medium text-gray-800 min-h-[90px]"></h1>
+
+  <!-- NEXT -->
+  <button id="nextBtn"
+    class="hidden mt-6 px-6 py-3 rounded-full border border-pink-400 text-pink-500 hover:bg-pink-500 hover:text-white transition">
+    lanjut
+  </button>
+
+  <!-- QUESTION -->
+  <div id="question" class="hidden mt-8 slide">
+    <img 
+      src="kucing.png"
+      class="mx-auto rounded-2xl shadow-lg w-40 mb-4"
+      alt="kucing ngintip">
+
+    <p class="text-gray-700 mb-6">
+      jujur ya…<br>
+      sekarang kamu lagi ngerasa sendirian gak?
+    </p>
+
+    <div class="relative h-24">
+      <button id="yesBtn"
+        class="bg-pink-500 text-white px-6 py-3 rounded-full shadow-md relative z-10">
+        iya
+      </button>
+
+      <button id="noBtn"
+        class="bg-gray-400 text-white px-6 py-3 rounded-full shadow-md absolute transition-all">
+        engga
+      </button>
+    </div>
+
+    <p id="teaseText" class="mt-4 text-sm text-gray-500 italic"></p>
+  </div>
+
+  <!-- ENDING -->
+  <div id="ending" class="hidden mt-8 slide">
+    <img 
+      src="kucing2.jpg"
+      class="mx-auto rounded-2xl shadow-lg w-44 mb-4"
+      alt="kucing peluk">
+
+    <p class="text-gray-700 leading-relaxed">
+      sebenernya aku gak butuh jawaban kamu.<br><br>
+
+      <span class="font-semibold text-pink-600">
+        kamu gak sendirian.
+      </span><br><br>
+
+      aku di sini, kalau kamu butuh teman cerita.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const card = document.getElementById("card");
+  const textEl = document.getElementById("text");
+  const nextBtn = document.getElementById("nextBtn");
+  const question = document.getElementById("question");
+  const ending = document.getElementById("ending");
+
+  const texts = [
+    "eh…",
+    "bentar ya.",
+    "aku gak tau kamu kenapa.",
+    "tapi kayaknya hari ini berat.",
+    "jadi aku bikin ini."
+  ];
+
+  let t = 0;
+  let c = 0;
+
+  function type() {
+    if (c < texts[t].length) {
+      textEl.innerHTML += texts[t][c];
+      c++;
+      setTimeout(type, 45);
+    } else {
+      nextBtn.classList.remove("hidden");
+    }
+  }
+
+  nextBtn.addEventListener("click", () => {
+    nextBtn.classList.add("hidden");
+    textEl.innerHTML = "";
+    c = 0;
+    t++;
+
+    if (t < texts.length) {
+      type();
+    } else {
+      question.classList.remove("hidden");
+    }
+  });
+
+  // NO BUTTON KABUR
+  const noBtn = document.getElementById("noBtn");
+  const teaseText = document.getElementById("teaseText");
+
+  const tease = [
+    "kok mouse kamu ke situ 😒",
+    "jangan bohong.",
+    "aku liatin loh.",
+    "klik aja yang kiri.",
+    "capek ya pura-pura kuat."
+  ];
+
+  let i = 0;
+
+  noBtn.addEventListener("mouseenter", () => {
+    const parent = noBtn.parentElement;
+    const x = Math.random() * (parent.clientWidth - noBtn.offsetWidth);
+    const y = Math.random() * (parent.clientHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    teaseText.innerText = tease[i % tease.length];
+    i++;
+  });
+
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    question.classList.add("hidden");
+    ending.classList.remove("hidden");
+  });
+
+  // START
+  card.classList.add("fade");
+  type();
+</script>
+
+</body>
+</html>
